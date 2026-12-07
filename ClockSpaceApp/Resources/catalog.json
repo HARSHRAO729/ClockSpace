@@ -512,5 +512,33 @@
     "appleSiliconOnly": true,
     "isNew": true,
     "template": null
+  },
+  {
+    "id": "9ae82ba3-68e9-5da8-9c72-7603591c5363",
+    "name": "Line by Line",
+    "description": "A poem, one line at a time, with stress marks and word notes. Works offline.",
+    "category": "minimalist",
+    "thumbnailURL": "https://pub-78f2a94f0b354729b9535c615d11e9a9.r2.dev/thumbnails/LineByLine.png",
+    "downloadURL": "https://pub-78f2a94f0b354729b9535c615d11e9a9.r2.dev/savers/LineByLine.saver.zip",
+    "isPremium": false,
+    "price": null,
+    "author": "Chris McComb",
+    "downloadCount": 0,
+    "tags": [
+      "poetry",
+      "reading",
+      "literature",
+      "typography"
+    ],
+    "createdAt": "2026-12-08T00:00:00Z",
+    "rank": null,
+    "resolution": "Vector",
+    "fileSize": "1.2 MB",
+    "sha256": "72b0e4336b8876036d10671841d1c1a85e7fb9e104f4543edeb27c851d2ae9c2",
+    "sourceURL": "https://github.com/cmccomb/line-by-line",
+    "license": "MIT (code); poems and word data under their own licences",
+    "appleSiliconOnly": false,
+    "isNew": true,
+    "template": null
   }
 ]

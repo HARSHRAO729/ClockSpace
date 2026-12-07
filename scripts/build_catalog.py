@@ -42,12 +42,16 @@ SAVERS = [
     ("ForeverStars",   "Forever",           "Sami Eljabali",  "minimalist", None,      "#9b8cff", ["stars", "clock", "minimal"]),
     ("Fruit",          "Fruit",             "Corkscrews",           "nature",     None,      "#7ee0c0", ["fruit", "fun", "colour"]),
     ("OneClock",       "OneClock",          "xDEHANG",           "clocks",     None,      "#8affc1", ["clock", "minimal", "modern"]),
+    # Universal build of the v0.1.0 source: swiftc -emit-library for arm64 and x86_64
+    # (LineByLineView, PoemScene, Rotation.swift), lipo, resources from the release zip, ad hoc sign.
+    ("LineByLine",     "Line by Line",     "Chris McComb",        "minimalist", None,      "#e8e8e8", ["poetry", "reading", "literature", "typography"]),
 ]
 
 # Where each saver comes from and under which licence. "No licence stated" means the
 # upstream repository has no licence file (all rights reserved by default).
 GH = "https://github.com/"
 SOURCES = {
+    "LineByLine":      (GH + "cmccomb/line-by-line",                         "MIT (code); poems and word data under their own licences"),
     "WordClock":       (GH + "HARSHRAO729/ClockSpace",                       "PolyForm Noncommercial 1.0.0"),
     "ColorClockSaver": (GH + "edwardloveall/ColorClockSaver",                "MIT"),
     "MinimalClock":    (GH + "mattiarossini/MinimalClock",                   "MIT"),
@@ -74,15 +78,19 @@ SOURCES = {
 
 # How each bundle in the bucket was produced, for THIRD_PARTY.md.
 BUILT_FROM_SOURCE = {"ColorClockSaver", "MinimalClock", "GridClock", "EpochFlipClock", "Countdown",
-                     "FractalClock", "October30", "Octoscreen", "ScreenMazer", "WhatColourIsIt", "Fruit"}
+                     "FractalClock", "October30", "Octoscreen", "ScreenMazer", "WhatColourIsIt", "Fruit", "LineByLine"}
 RESIGNED_AD_HOC = {"ForeverStars", "OneClock"}  # original binary, signature replaced
 PART_OF_CLOCKSPACE = {"WordClock"}
+
+# Date a screensaver joined the catalog, when later than the first batch (drives "NEW").
+ADDED = {"LineByLine": "2026-12-08"}
 
 # Bundles with no Intel code (no source available to rebuild them universal).
 # The app hides these on Intel Macs.
 APPLE_SILICON_ONLY = {"OneClock", "StartNow"}
 
 DESCR = {
+    "LineByLine": "A poem, one line at a time, with stress marks and word notes. Works offline.",
     "WordClock": "Tells the time in words on a glowing letter grid.",
     "ColorClockSaver": "The screen becomes the time, rendered as a colour.",
     "MinimalClock": "An ultra-light clock stripped to the essentials.",
@@ -201,7 +209,7 @@ def main():
             "author": author,
             "downloadCount": 0,
             "tags": tags,
-            "createdAt": "2026-08-09T00:00:00Z",
+            "createdAt": f"{ADDED.get(key, '2026-08-09')}T00:00:00Z",
             "rank": rank if rank <= 3 else None,
             "resolution": "Vector",
             "fileSize": zip_size(key),
