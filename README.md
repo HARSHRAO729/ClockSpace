@@ -13,7 +13,7 @@ A Mac app for finding and installing screensavers. Browse a curated catalog of c
 
 ## What it does
 
-- **A catalog of 19 screensavers**: clocks, retro, sci-fi and more, sorted into categories, with search and favourites.
+- **A catalog of 20 screensavers**: clocks, retro, sci-fi and more, sorted into categories, with search and favourites.
 - **One-click install** into `~/Library/Screen Savers`. Each download is checked against its published checksum and its code signature before anything on your Mac is touched.
 - **One at a time**: installing a new screensaver replaces the one ClockSpace installed before. Screensavers you installed yourself are left alone; if one has the same name, ClockSpace asks before replacing it.
 - **Works offline** with the last catalog it downloaded.

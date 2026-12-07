@@ -27,7 +27,7 @@ import Testing
         let url = try #require(Bundle.main.url(forResource: "catalog", withExtension: "json"))
         let savers = try Screensaver.decodeCatalog(from: Data(contentsOf: url))
 
-        #expect(savers.count == 19)
+        #expect(savers.count == 20)
         #expect(Set(savers.map(\.id)).count == savers.count, "ids must be unique")
         for s in savers {
             #expect(s.downloadURL.hasPrefix("https://"), "\(s.name): download must be https")
